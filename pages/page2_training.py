@@ -180,7 +180,7 @@ class TrainingPage(QWidget):
         
         self.epochs_spin = QSpinBox()
         self.epochs_spin.setRange(1, 500)
-        self.epochs_spin.setValue(50)
+        self.epochs_spin.setValue(60)
         controls_layout.addWidget(self.epochs_spin)
         
         # Start button

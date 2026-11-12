@@ -33,7 +33,7 @@ class ExperimentRunner:
         return DataLoader(train_dataset, batch_size=batch_size, shuffle=True), DataLoader(val_dataset, batch_size=batch_size, shuffle=False)
     
     def run_optimization(self, train_data, search_space, optimization_method='optuna', n_trials=100,
-                        epochs_per_trial=50, batch_size=64, device='cpu', callback=None):
+                        epochs_per_trial=60, batch_size=64, device='cpu', callback=None):
         """
         Run hyperparameter optimization with optional callback.
         

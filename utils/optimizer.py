@@ -15,7 +15,7 @@ from typing import Optional, Callable
 class OptunaOptimizer:
     """Optuna-based Bayesian optimization with callback support."""
     
-    def __init__(self, train_loader, val_loader, device='cpu', epochs=50, callback=None):
+    def __init__(self, train_loader, val_loader, device='cpu', epochs=60, callback=None):
         self.train_loader = train_loader
         self.val_loader = val_loader
         self.device = device
@@ -119,7 +119,7 @@ class OptunaOptimizer:
 class RandomSearchOptimizer:
     """Random search optimization with callback support."""
     
-    def __init__(self, train_loader, val_loader, device='cpu', epochs=50, callback=None):
+    def __init__(self, train_loader, val_loader, device='cpu', epochs=60, callback=None):
         self.train_loader = train_loader
         self.val_loader = val_loader
         self.device = device
@@ -203,7 +203,7 @@ class RandomSearchOptimizer:
 class MultiObjectiveOptimizer:
     """Multi-objective optimization using Optuna."""
     
-    def __init__(self, train_loader, val_loader, device='cpu', epochs=50, callback=None):
+    def __init__(self, train_loader, val_loader, device='cpu', epochs=60, callback=None):
         self.train_loader = train_loader
         self.val_loader = val_loader
         self.device = device
