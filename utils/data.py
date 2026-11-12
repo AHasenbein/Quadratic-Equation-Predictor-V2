@@ -7,7 +7,7 @@ from typing import Tuple, Dict, List
 
 
 # Roots scale as 1/a, so near-zero a produces huge targets that dominate MSE.
-# Restricting |a| >= 0.5 keeps targets bounded (R^2 went from ~0 to 0.98+).
+# Restricting |a| >= 0.5 keeps targets bounded.
 MIN_ABS_A = 0.5
 
 # Relative tolerance for treating the discriminant as zero. Inputs are stored as

@@ -15,12 +15,13 @@ from typing import Optional, Callable
 class OptunaOptimizer:
     """Optuna-based Bayesian optimization with callback support."""
     
-    def __init__(self, train_loader, val_loader, device='cpu', epochs=60, callback=None):
+    def __init__(self, train_loader, val_loader, device='cpu', epochs=60, callback=None, seed=42):
         self.train_loader = train_loader
         self.val_loader = val_loader
         self.device = device
         self.epochs = epochs
         self.callback = callback  # Callback function(trial_num, loss, params)
+        self.seed = seed
     
     def objective(self, trial, search_space):
         """Optuna objective function."""
@@ -94,7 +95,7 @@ class OptunaOptimizer:
     
     def optimize(self, n_trials=100, search_space=None):
         """Run Optuna optimization."""
-        study = optuna.create_study(direction='minimize', sampler=TPESampler(seed=42),
+        study = optuna.create_study(direction='minimize', sampler=TPESampler(seed=self.seed),
             pruner=MedianPruner(n_startup_trials=5, n_warmup_steps=10))
         
         # Wrap objective to pass search_space
@@ -119,12 +120,13 @@ class OptunaOptimizer:
 class RandomSearchOptimizer:
     """Random search optimization with callback support."""
     
-    def __init__(self, train_loader, val_loader, device='cpu', epochs=60, callback=None):
+    def __init__(self, train_loader, val_loader, device='cpu', epochs=60, callback=None, seed=42):
         self.train_loader = train_loader
         self.val_loader = val_loader
         self.device = device
         self.epochs = epochs
         self.callback = callback
+        self.seed = seed
     
     def optimize(self, n_trials=100, search_space=None):
         """Run random search."""
@@ -203,12 +205,13 @@ class RandomSearchOptimizer:
 class MultiObjectiveOptimizer:
     """Multi-objective optimization using Optuna."""
     
-    def __init__(self, train_loader, val_loader, device='cpu', epochs=60, callback=None):
+    def __init__(self, train_loader, val_loader, device='cpu', epochs=60, callback=None, seed=42):
         self.train_loader = train_loader
         self.val_loader = val_loader
         self.device = device
         self.epochs = epochs
         self.callback = callback
+        self.seed = seed
     
     def objective(self, trial, search_space):
         """Multi-objective function."""
@@ -262,7 +265,7 @@ class MultiObjectiveOptimizer:
     
     def optimize(self, n_trials=100, search_space=None):
         """Run multi-objective optimization."""
-        study = optuna.create_study(directions=['minimize', 'minimize'], sampler=TPESampler(seed=42))
+        study = optuna.create_study(directions=['minimize', 'minimize'], sampler=TPESampler(seed=self.seed))
         
         def wrapped_objective(trial):
             return self.objective(trial, search_space)

@@ -61,3 +61,7 @@ data/
 
 
 
+
+# Keep verification results
+!results/
+!results/*.json

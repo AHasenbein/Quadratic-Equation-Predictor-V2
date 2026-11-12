@@ -8,7 +8,7 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from utils.data import solve_quadratic
 
 
-def evaluate(model, data_loader, device='cpu', tolerance=0.1):
+def evaluate(model, data_loader, device='cpu', tolerance=0.1, with_efficiency=True):
     """Evaluate model and return comprehensive metrics."""
     model.eval()
     all_preds, all_targets, all_inputs = [], [], []
@@ -30,8 +30,12 @@ def evaluate(model, data_loader, device='cpu', tolerance=0.1):
     accuracy = (np.sum(diff < tolerance) / diff.size) * 100
     
     error_analysis = analyze_errors_by_root_type(preds, targets, inputs_array, tolerance)
-    
-    return {'loss': rmse**2, 'mae': mae, 'rmse': rmse, 'r2': r2, 'accuracy': accuracy, 'error_analysis': error_analysis}
+
+    metrics = {'loss': rmse**2, 'mae': mae, 'rmse': rmse, 'r2': r2, 'accuracy': accuracy, 'error_analysis': error_analysis}
+    if with_efficiency:
+        sample_input = torch.from_numpy(inputs_array[:64])
+        metrics.update(get_model_efficiency_metrics(model, sample_input, device))
+    return metrics
 
 
 def analyze_errors_by_root_type(predictions, targets, inputs, tolerance=0.1):

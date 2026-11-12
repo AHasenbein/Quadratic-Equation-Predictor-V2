@@ -96,8 +96,8 @@ class ResultsPage(QWidget):
         cards_layout = QHBoxLayout()
         
         self.metric_cards = {}
-        metrics = ['loss', 'mae', 'rmse', 'r2', 'accuracy']
-        metric_labels = ['Loss', 'MAE', 'RMSE', 'R²', 'Accuracy %']
+        metrics = ['loss', 'mae', 'rmse', 'r2', 'accuracy', 'param_count', 'model_size_mb', 'inference_time_ms']
+        metric_labels = ['Loss', 'MAE', 'RMSE', 'R²', 'Accuracy %', 'Parameters', 'Model Size (KB)', 'Inference (ms/batch)']
         
         for metric, label in zip(metrics, metric_labels):
             card = QGroupBox(label)
@@ -441,6 +441,12 @@ class ResultsPage(QWidget):
                 self.metric_cards['r2'].setText(f"{metrics['r2']:.4f}")
             if 'accuracy' in metrics:
                 self.metric_cards['accuracy'].setText(f"{metrics['accuracy']:.2f}%")
+            if 'param_count' in metrics:
+                self.metric_cards['param_count'].setText(f"{metrics['param_count']:,}")
+            if 'model_size_mb' in metrics:
+                self.metric_cards['model_size_mb'].setText(f"{metrics['model_size_mb'] * 1024:.2f}")
+            if 'inference_time_ms' in metrics:
+                self.metric_cards['inference_time_ms'].setText(f"{metrics['inference_time_ms']:.3f}")
         
         # Update summary
         summary = []

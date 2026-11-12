@@ -44,13 +44,13 @@ class ExperimentRunner:
         
         if optimization_method == 'optuna':
             optimizer = OptunaOptimizer(train_loader, val_loader, device=device, 
-                                       epochs=epochs_per_trial, callback=callback)
+                                       epochs=epochs_per_trial, callback=callback, seed=self.seed)
         elif optimization_method == 'random':
             optimizer = RandomSearchOptimizer(train_loader, val_loader, device=device,
-                                           epochs=epochs_per_trial, callback=callback)
+                                           epochs=epochs_per_trial, callback=callback, seed=self.seed)
         elif optimization_method == 'multi_objective':
             optimizer = MultiObjectiveOptimizer(train_loader, val_loader, device=device,
-                                              epochs=epochs_per_trial, callback=callback)
+                                              epochs=epochs_per_trial, callback=callback, seed=self.seed)
         else:
             raise ValueError(f"Unknown optimization method: {optimization_method}")
         
