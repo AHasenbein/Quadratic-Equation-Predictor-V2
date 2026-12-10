@@ -58,11 +58,16 @@ main.py, pages/                 PyQt6 dashboard
 
 ## Earlier run
 
-The original spring 2025 run reported a 46.5% reduction (also p = 0.002). The code from those spring runs was never committed to GitHub, so that number can't be reproduced, and every other number in this README comes from the November 2026 re-run and its December follow-up. The earliest saved versions are this repo's December 2025 commits and an earlier, random-search-only version of the dashboard in a separate repo (BehrendHonorsProject). Before the re-run I fixed two bugs in the December 2025 code: repeated-root equations were labeled as having one root even though noise had been added to *c*, and every seed's Bayesian search used the same sampler seed. If the spring code had the same bugs, they could explain much of the difference, but I can't confirm that.
+The first run (spring 2025 honors option) reported a 46.5% reduction with p = 0.002. The code from those runs were never committed and unfortunately only stored locally. This is partially why I decided to do this re run as all that code was lost when my computer wiped itself, and is the reason I heavily use github now. Every other number in this README comes from the re runs since that is all verifiable. The earliest version of this repo is from December 2025, as that is when I decided to reproduce my results. 
+I cant determine what bugs the first iteration had of the code but it is safe to assume those results could have been inaccurate.
 
 ## How this was built
 
-The research question, the original study and the conclusions are mine, and I directed the re-run and follow-up. I used AI coding assistants along the way. For the November 2026 re-run and the December 2026 follow-up, Claude Code (Anthropic) wrote much of the code, including the bug fixes, `experiments/verify_claims.py` and `experiments/followup/`, and helped write this README and the write-up. The results files are the direct output of that code, and everything above can be re-run from this repo.
+I decided the research question, ran the original study and reasoned the conclusions. 
+For the re-run and follow-up I used AI assisted coding. I verified code ran, and all the results.
+To detect bugs and make the study more robust, specifically in the November 2026 and December 2026 re-run and follow ups, I used Claude code to generate code, bug fixes, detect bugs, and experiments/verify_claims.py. 
+This was all done with oversight and verification. Claude assisted as well in the write up but every single word on the writeup was reviewed, verified and edited by me, only assisting in wording and making sure everything was valid.
+The results are the direct output of the code written and is all deterministic (no generative AI), everything can be re-run in this repo if you'd like to verify.
 
 ## License
 
