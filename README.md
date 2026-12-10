@@ -1,112 +1,64 @@
-# Hyperparameter Optimization Research: Quadratic Root Prediction
+# Bayesian vs. random hyperparameter search for small networks
 
-A research-focused project for systematic hyperparameter optimization of neural networks for quadratic root prediction. This project provides practical insights for optimizing small ML models on mathematical function approximation tasks.
+Code and results for my Penn State honors research (spring 2025, re-run November 2026). Small PyTorch networks learn to predict the roots of a quadratic from its coefficients (*a*, *b*, *c*), and the study compares Bayesian search (Optuna's TPE sampler) against random search for tuning them.
 
-## Research Question
-
-**"What are the optimal hyperparameters for small neural networks approximating mathematical functions, and what practical insights can we derive for similar problems?"**
-
-## Features
-
-- **Bayesian Optimization (Optuna)**: Intelligent search using TPE algorithm
-- **Random Search**: Baseline comparison method
-- **Multi-objective Optimization**: Pareto frontier for accuracy vs efficiency trade-offs
-- **Stratified Data Generation**: Balanced datasets by root type (real, complex, single)
-- **Comprehensive Evaluation**: MAE, RMSE, R², accuracy, error analysis by root type
-- **Model Efficiency Metrics**: Parameter count, model size, inference speed
-- **Reproducible Experiments**: Fixed random seeds for reproducibility
-
-## Quick Start
-
-```bash
-# Install dependencies
-pip install -r requirements.txt
-
-# Run quick optimization (20 trials, ~5 minutes)
-python main.py --preset quick
-
-# Run full optimization (100 trials, ~30-60 minutes)
-python main.py --preset full
-
-# Custom experiment
-python main.py --preset quick --trials 50 --epochs 100 --samples 20000
-```
-
-## Available Presets
-
-- `quick` - Fast test (20 trials, 50 epochs, 5000 samples)
-- `full` - Comprehensive search (100 trials, 100 epochs, 20000 samples)
-- `architecture_study` - Focus on architecture hyperparameters
-- `training_study` - Focus on training hyperparameters
-- `random_search` - Random search baseline
-- `multi_objective` - Pareto frontier optimization (loss vs model size)
-
-## Project Structure
-
-```
-QEPV2/
-├── main.py                    # CLI entry point
-├── requirements.txt           # Dependencies
-├── README.md                  # This file
-├── models/
-│   ├── __init__.py
-│   └── model.py               # Neural network model
-├── utils/
-│   ├── __init__.py
-│   ├── data.py                # Data generation (uniform, stratified)
-│   ├── evaluation.py          # Evaluation metrics
-│   ├── optimizer.py           # Optimization methods (Optuna, random, multi-objective)
-│   └── runner.py              # Experiment runner
-└── config/
-    ├── __init__.py
-    └── search_spaces.py       # Search spaces and presets
-```
-
-## Usage Examples
-
-### Basic Optimization
-
-```bash
-# Quick test
-python main.py --preset quick
-
-# Full study
-python main.py --preset full --device cuda  # Use GPU if available
-```
-
-### Custom Configuration
-
-```bash
-# Override preset values
-python main.py --preset quick --trials 50 --epochs 150
-
-# Use different data strategy
-python main.py --preset full --data-strategy uniform
-
-# Multi-objective optimization
-python main.py --preset multi_objective
-```
+Write-up: [research.alexhasenbein.com](https://research.alexhasenbein.com)
 
 ## Results
 
-Results are saved as JSON files in the `results/` directory. Each file contains:
+- **Typical trials:** across 1,800 trained networks (10 seeds × 2 methods × 90 trials), Bayesian search's median validation MSE was 91.7% lower than random search's (0.0165 vs 0.199), and it was lower on all 10 paired seeds (two-sided Wilcoxon signed-rank, p = 0.002).
+- **Best networks:** when the best configuration from each search was retrained from 3 new initializations and scored on 9,999 freshly generated equations, there was no detectable difference between the methods (median test MSE 0.0077 vs 0.0078, Bayesian better on 6 of 10 seeds, p = 0.63).
+- **Data:** requiring |*a*| ≥ 0.5 (roots scale as 1/*a*) took a fixed 2×32 ReLU network from R² 0.48 to 0.95 without changing the model.
 
-- Best hyperparameters found
-- Best loss/objective value
-- All trial results (for random search)
-- Pareto front solutions (for multi-objective)
-- Experiment metadata (trials, epochs, seed, etc.)
+So in this setting Bayesian search wasted far fewer trials, but it did not find a more accurate final model. See the write-up for the full analysis and its limitations.
 
-## Requirements
+## Reproducing
 
-- Python 3.8+
-- PyTorch >= 2.1.0
-- NumPy >= 1.24.0
-- Optuna >= 3.4.0
-- scikit-learn >= 1.3.0
-- Matplotlib >= 3.8.0
-- pandas >= 2.1.0
+```bash
+pip install -r requirements.txt
+
+# Main study: 1,800 networks, |a| ablation, multi-objective (accuracy vs. size) search.
+# Writes results/verify_claims.json. About 30 minutes on an 8-core M1.
+python experiments/verify_claims.py
+
+# Follow-up (Dec 2026): best-so-far curves, retraining the 20 best configurations on
+# fresh test data, out-of-range tests, and the analytic-formula baseline.
+# Reads results/verify_claims.json, writes results/followup/.
+python experiments/followup/run.py
+python experiments/followup/run.py --repro   # also re-runs one stored study to check it matches exactly
+```
+
+The stored results were produced on CPU with Python 3.9, torch 2.8.0, optuna 4.6.0, numpy 2.0.2, scikit-learn 1.6.1 and scipy 1.13.1. Every search, dataset and initialization is seeded, and with those versions a re-run reproduces the stored validation losses exactly. Other versions or hardware may differ slightly. Timing numbers (inference speed) will differ by machine.
+
+`experiments/verify_claims.py` fixes the design in its docstring: seeds, trial counts, the statistic (each search's median validation MSE over its 90 trials) and the test (two-sided Wilcoxon signed-rank over the 10 paired seeds).
+
+## Dashboard
+
+```bash
+python main.py
+```
+
+A PyQt6 app for running experiments interactively: generate data, run a Bayesian, random or multi-objective search with live convergence plots and an architecture view, then browse results (trial history, hyperparameter heatmaps, importance, parameter count, model size and inference speed). The study numbers above come from the scripts, not the dashboard.
+
+## Layout
+
+```
+experiments/verify_claims.py    main study
+experiments/followup/           Dec 2026 follow-up (run.py runs every step in order)
+results/verify_claims.json      stored main-study results
+results/followup/               stored follow-up results (followup.json is what the write-up reads)
+utils/data.py                   data generation: |a| >= 0.5, balanced across two real, repeated and complex roots
+utils/optimizer.py              Optuna TPE, random and multi-objective search
+utils/runner.py, evaluation.py  training loop and metrics
+models/model.py                 the network
+config/search_spaces.py         search spaces (the study uses 'small')
+main.py, pages/                 PyQt6 dashboard
+```
+
+## Earlier run
+
+The original spring 2025 run reported a 46.5% reduction (also p = 0.002). Before the November 2026 re-run I fixed two bugs: repeated-root equations were labeled as having one root even though noise had been added to *c*, and every seed's Bayesian search used the same sampler seed. I did not re-run with one fix at a time, so I can't say how much of the difference each one explains.
 
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE).
