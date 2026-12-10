@@ -1,0 +1,115 @@
+{
+ "formula_float64": {
+  "mse": 5.741352479336813e-09,
+  "maxAbsError": 0.0010592086819909419,
+  "secondsPer10k": 0.00012506249999999941
+ },
+ "formula_float32": {
+  "mse": 5.829900562304147e-09,
+  "maxAbsError": 0.0011860111262649298,
+  "secondsPer10k": 9.017334000000155e-05
+ },
+ "networks_tpe_best_init0": [
+  {
+   "seed": 0,
+   "arch": "2x32 tanh",
+   "params": 1316,
+   "sizeKB": 5.140625,
+   "testMse": 0.006742333993315697,
+   "secondsPer10k": 0.0026572625000000016,
+   "secondsSingle": 1.7117166499999947e-05
+  },
+  {
+   "seed": 1,
+   "arch": "3x32 tanh",
+   "params": 2372,
+   "sizeKB": 9.265625,
+   "testMse": 0.015722768381237984,
+   "secondsPer10k": 0.0038876021000000096,
+   "secondsSingle": 2.230708349999999e-05
+  },
+  {
+   "seed": 2,
+   "arch": "3x24 tanh",
+   "params": 1396,
+   "sizeKB": 5.453125,
+   "testMse": 0.006695582065731287,
+   "secondsPer10k": 0.003129375000000001,
+   "secondsSingle": 2.2583249999999943e-05
+  },
+  {
+   "seed": 3,
+   "arch": "3x24 tanh",
+   "params": 1396,
+   "sizeKB": 5.453125,
+   "testMse": 0.005691269878298044,
+   "secondsPer10k": 0.003102606249999995,
+   "secondsSingle": 2.2732395500000058e-05
+  },
+  {
+   "seed": 4,
+   "arch": "2x32 tanh",
+   "params": 1316,
+   "sizeKB": 5.140625,
+   "testMse": 0.006097955163568258,
+   "secondsPer10k": 0.0027266416499999945,
+   "secondsSingle": 1.6978249999999973e-05
+  },
+  {
+   "seed": 5,
+   "arch": "3x32 tanh",
+   "params": 2372,
+   "sizeKB": 9.265625,
+   "testMse": 0.004066664259880781,
+   "secondsPer10k": 0.003855627100000003,
+   "secondsSingle": 2.29595414999999e-05
+  },
+  {
+   "seed": 6,
+   "arch": "2x24 tanh",
+   "params": 796,
+   "sizeKB": 3.109375,
+   "testMse": 0.009259139187633991,
+   "secondsPer10k": 0.0021524083500000014,
+   "secondsSingle": 1.6799812500000067e-05
+  },
+  {
+   "seed": 7,
+   "arch": "3x24 tanh",
+   "params": 1396,
+   "sizeKB": 5.453125,
+   "testMse": 0.010681191459298134,
+   "secondsPer10k": 0.0031103957999999987,
+   "secondsSingle": 2.2655978999999936e-05
+  },
+  {
+   "seed": 8,
+   "arch": "2x32 tanh",
+   "params": 1316,
+   "sizeKB": 5.140625,
+   "testMse": 0.0068252901546657085,
+   "secondsPer10k": 0.0026410687499999973,
+   "secondsSingle": 1.7760249999999922e-05
+  },
+  {
+   "seed": 9,
+   "arch": "3x32 tanh",
+   "params": 2372,
+   "sizeKB": 9.265625,
+   "testMse": 0.005872458219528198,
+   "secondsPer10k": 0.003881662499999994,
+   "secondsSingle": 2.2657291500000065e-05
+  }
+ ],
+ "summary": {
+  "netMedianSecondsPer10k": 0.003106501024999997,
+  "netMedianSecondsSingle": 2.2445166749999967e-05,
+  "netMedianTestMse": 0.006718958029523492,
+  "paramRange": [
+   796,
+   2372
+  ],
+  "threads": 1,
+  "torch": "2.8.0"
+ }
+}

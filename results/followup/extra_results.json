@@ -1,0 +1,1249 @@
+{
+ "_meta": {
+  "note": "All numbers derived from scripts in this folder; see experiments/followup/README.md. \"validation\" = repo 80/20 split; \"test\" = freshly generated data.",
+  "sources": {
+   "bestSoFar,anytime,bestConfigPatterns,bestOfStudyValidation": "analysis_a_curves.py -> analysis_a_curves.json (from results/verify_claims.json, no new training)",
+   "retrain,testSet,perRootType,errorVsDiscriminant,outOfRange": "analysis_b_retrain.py + summarize_b.py -> analysis_b_summary.json (60 new networks)",
+   "analyticBaseline": "analysis_c_baseline.py -> analysis_c_baseline.json"
+  }
+ },
+ "bestSoFar": [
+  {
+   "trial": 1,
+   "bayes": 0.22637,
+   "random": 0.0705,
+   "bayesMin": 0.03173,
+   "bayesMax": 0.71083,
+   "randomMin": 0.02989,
+   "randomMax": 0.42241
+  },
+  {
+   "trial": 2,
+   "bayes": 0.14691,
+   "random": 0.0705,
+   "bayesMin": 0.03173,
+   "bayesMax": 0.34222,
+   "randomMin": 0.02989,
+   "randomMax": 0.42241
+  },
+  {
+   "trial": 3,
+   "bayes": 0.05702,
+   "random": 0.04492,
+   "bayesMin": 0.02465,
+   "bayesMax": 0.28363,
+   "randomMin": 0.02953,
+   "randomMax": 0.42241
+  },
+  {
+   "trial": 4,
+   "bayes": 0.05345,
+   "random": 0.03849,
+   "bayesMin": 0.01623,
+   "bayesMax": 0.28363,
+   "randomMin": 0.0228,
+   "randomMax": 0.42241
+  },
+  {
+   "trial": 5,
+   "bayes": 0.04116,
+   "random": 0.03847,
+   "bayesMin": 0.01623,
+   "bayesMax": 0.28363,
+   "randomMin": 0.0228,
+   "randomMax": 0.18161
+  },
+  {
+   "trial": 6,
+   "bayes": 0.03748,
+   "random": 0.03464,
+   "bayesMin": 0.01623,
+   "bayesMax": 0.17707,
+   "randomMin": 0.0228,
+   "randomMax": 0.18161
+  },
+  {
+   "trial": 7,
+   "bayes": 0.03495,
+   "random": 0.03464,
+   "bayesMin": 0.01623,
+   "bayesMax": 0.17707,
+   "randomMin": 0.0228,
+   "randomMax": 0.18161
+  },
+  {
+   "trial": 8,
+   "bayes": 0.03205,
+   "random": 0.03464,
+   "bayesMin": 0.01198,
+   "bayesMax": 0.17707,
+   "randomMin": 0.0228,
+   "randomMax": 0.14206
+  },
+  {
+   "trial": 9,
+   "bayes": 0.03205,
+   "random": 0.03077,
+   "bayesMin": 0.01198,
+   "bayesMax": 0.17707,
+   "randomMin": 0.01946,
+   "randomMax": 0.14206
+  },
+  {
+   "trial": 10,
+   "bayes": 0.03205,
+   "random": 0.02939,
+   "bayesMin": 0.01198,
+   "bayesMax": 0.17707,
+   "randomMin": 0.00716,
+   "randomMax": 0.09956
+  },
+  {
+   "trial": 11,
+   "bayes": 0.03205,
+   "random": 0.02602,
+   "bayesMin": 0.01198,
+   "bayesMax": 0.08542,
+   "randomMin": 0.00716,
+   "randomMax": 0.09956
+  },
+  {
+   "trial": 12,
+   "bayes": 0.03205,
+   "random": 0.02602,
+   "bayesMin": 0.01198,
+   "bayesMax": 0.08542,
+   "randomMin": 0.00716,
+   "randomMax": 0.09956
+  },
+  {
+   "trial": 13,
+   "bayes": 0.02596,
+   "random": 0.02602,
+   "bayesMin": 0.00842,
+   "bayesMax": 0.04468,
+   "randomMin": 0.00716,
+   "randomMax": 0.09956
+  },
+  {
+   "trial": 14,
+   "bayes": 0.02451,
+   "random": 0.02602,
+   "bayesMin": 0.00842,
+   "bayesMax": 0.04329,
+   "randomMin": 0.00716,
+   "randomMax": 0.09956
+  },
+  {
+   "trial": 15,
+   "bayes": 0.01768,
+   "random": 0.02602,
+   "bayesMin": 0.00842,
+   "bayesMax": 0.04329,
+   "randomMin": 0.00716,
+   "randomMax": 0.09956
+  },
+  {
+   "trial": 16,
+   "bayes": 0.01768,
+   "random": 0.02602,
+   "bayesMin": 0.00623,
+   "bayesMax": 0.04329,
+   "randomMin": 0.00705,
+   "randomMax": 0.09956
+  },
+  {
+   "trial": 17,
+   "bayes": 0.01562,
+   "random": 0.02602,
+   "bayesMin": 0.00623,
+   "bayesMax": 0.03912,
+   "randomMin": 0.00696,
+   "randomMax": 0.09956
+  },
+  {
+   "trial": 18,
+   "bayes": 0.01372,
+   "random": 0.02602,
+   "bayesMin": 0.00623,
+   "bayesMax": 0.02465,
+   "randomMin": 0.00696,
+   "randomMax": 0.09956
+  },
+  {
+   "trial": 19,
+   "bayes": 0.01137,
+   "random": 0.01948,
+   "bayesMin": 0.00623,
+   "bayesMax": 0.02465,
+   "randomMin": 0.00483,
+   "randomMax": 0.09956
+  },
+  {
+   "trial": 20,
+   "bayes": 0.01137,
+   "random": 0.01948,
+   "bayesMin": 0.00623,
+   "bayesMax": 0.02465,
+   "randomMin": 0.00483,
+   "randomMax": 0.09956
+  },
+  {
+   "trial": 21,
+   "bayes": 0.01137,
+   "random": 0.01948,
+   "bayesMin": 0.00498,
+   "bayesMax": 0.02465,
+   "randomMin": 0.00483,
+   "randomMax": 0.09956
+  },
+  {
+   "trial": 22,
+   "bayes": 0.00987,
+   "random": 0.01948,
+   "bayesMin": 0.00498,
+   "bayesMax": 0.02465,
+   "randomMin": 0.00483,
+   "randomMax": 0.09956
+  },
+  {
+   "trial": 23,
+   "bayes": 0.00987,
+   "random": 0.01948,
+   "bayesMin": 0.00498,
+   "bayesMax": 0.0246,
+   "randomMin": 0.00483,
+   "randomMax": 0.07703
+  },
+  {
+   "trial": 24,
+   "bayes": 0.00987,
+   "random": 0.0087,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.02138,
+   "randomMin": 0.00483,
+   "randomMax": 0.03817
+  },
+  {
+   "trial": 25,
+   "bayes": 0.00987,
+   "random": 0.0087,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.02138,
+   "randomMin": 0.00483,
+   "randomMax": 0.03817
+  },
+  {
+   "trial": 26,
+   "bayes": 0.00987,
+   "random": 0.0087,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.02138,
+   "randomMin": 0.00483,
+   "randomMax": 0.03817
+  },
+  {
+   "trial": 27,
+   "bayes": 0.00987,
+   "random": 0.0087,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.02138,
+   "randomMin": 0.00483,
+   "randomMax": 0.03817
+  },
+  {
+   "trial": 28,
+   "bayes": 0.00987,
+   "random": 0.0087,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.02138,
+   "randomMin": 0.00483,
+   "randomMax": 0.03817
+  },
+  {
+   "trial": 29,
+   "bayes": 0.00987,
+   "random": 0.00845,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.02138,
+   "randomMin": 0.00483,
+   "randomMax": 0.03817
+  },
+  {
+   "trial": 30,
+   "bayes": 0.00987,
+   "random": 0.00845,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.02138,
+   "randomMin": 0.00483,
+   "randomMax": 0.03817
+  },
+  {
+   "trial": 31,
+   "bayes": 0.00987,
+   "random": 0.00845,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.02138,
+   "randomMin": 0.00483,
+   "randomMax": 0.03817
+  },
+  {
+   "trial": 32,
+   "bayes": 0.00903,
+   "random": 0.00743,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01755,
+   "randomMin": 0.00474,
+   "randomMax": 0.02989
+  },
+  {
+   "trial": 33,
+   "bayes": 0.00858,
+   "random": 0.00743,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01755,
+   "randomMin": 0.00474,
+   "randomMax": 0.02989
+  },
+  {
+   "trial": 34,
+   "bayes": 0.00816,
+   "random": 0.00743,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01755,
+   "randomMin": 0.00474,
+   "randomMax": 0.02989
+  },
+  {
+   "trial": 35,
+   "bayes": 0.00816,
+   "random": 0.00743,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01755,
+   "randomMin": 0.00474,
+   "randomMax": 0.02989
+  },
+  {
+   "trial": 36,
+   "bayes": 0.00816,
+   "random": 0.00743,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01755,
+   "randomMin": 0.00474,
+   "randomMax": 0.02989
+  },
+  {
+   "trial": 37,
+   "bayes": 0.00816,
+   "random": 0.00743,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01755,
+   "randomMin": 0.00474,
+   "randomMax": 0.02989
+  },
+  {
+   "trial": 38,
+   "bayes": 0.00816,
+   "random": 0.00743,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01755,
+   "randomMin": 0.00474,
+   "randomMax": 0.02989
+  },
+  {
+   "trial": 39,
+   "bayes": 0.0075,
+   "random": 0.00743,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01755,
+   "randomMin": 0.00474,
+   "randomMax": 0.02989
+  },
+  {
+   "trial": 40,
+   "bayes": 0.0075,
+   "random": 0.00743,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01755,
+   "randomMin": 0.00474,
+   "randomMax": 0.02989
+  },
+  {
+   "trial": 41,
+   "bayes": 0.0075,
+   "random": 0.00743,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01755,
+   "randomMin": 0.00474,
+   "randomMax": 0.02989
+  },
+  {
+   "trial": 42,
+   "bayes": 0.00719,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01755,
+   "randomMin": 0.00468,
+   "randomMax": 0.02989
+  },
+  {
+   "trial": 43,
+   "bayes": 0.00719,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01755,
+   "randomMin": 0.00468,
+   "randomMax": 0.02989
+  },
+  {
+   "trial": 44,
+   "bayes": 0.00691,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01755,
+   "randomMin": 0.00468,
+   "randomMax": 0.02989
+  },
+  {
+   "trial": 45,
+   "bayes": 0.00636,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01755,
+   "randomMin": 0.00468,
+   "randomMax": 0.02989
+  },
+  {
+   "trial": 46,
+   "bayes": 0.00636,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01755,
+   "randomMin": 0.00468,
+   "randomMax": 0.02989
+  },
+  {
+   "trial": 47,
+   "bayes": 0.00636,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01755,
+   "randomMin": 0.00468,
+   "randomMax": 0.02989
+  },
+  {
+   "trial": 48,
+   "bayes": 0.00636,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01755,
+   "randomMin": 0.00468,
+   "randomMax": 0.02989
+  },
+  {
+   "trial": 49,
+   "bayes": 0.00636,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01755,
+   "randomMin": 0.00468,
+   "randomMax": 0.02989
+  },
+  {
+   "trial": 50,
+   "bayes": 0.00636,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01755,
+   "randomMin": 0.00468,
+   "randomMax": 0.02989
+  },
+  {
+   "trial": 51,
+   "bayes": 0.00636,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01755,
+   "randomMin": 0.00468,
+   "randomMax": 0.02989
+  },
+  {
+   "trial": 52,
+   "bayes": 0.00636,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01755,
+   "randomMin": 0.00468,
+   "randomMax": 0.02989
+  },
+  {
+   "trial": 53,
+   "bayes": 0.00636,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01755,
+   "randomMin": 0.00468,
+   "randomMax": 0.02989
+  },
+  {
+   "trial": 54,
+   "bayes": 0.00636,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01755,
+   "randomMin": 0.00468,
+   "randomMax": 0.02989
+  },
+  {
+   "trial": 55,
+   "bayes": 0.00636,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01755,
+   "randomMin": 0.00468,
+   "randomMax": 0.01647
+  },
+  {
+   "trial": 56,
+   "bayes": 0.00636,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01532,
+   "randomMin": 0.00468,
+   "randomMax": 0.01647
+  },
+  {
+   "trial": 57,
+   "bayes": 0.00636,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01353,
+   "randomMin": 0.00468,
+   "randomMax": 0.01647
+  },
+  {
+   "trial": 58,
+   "bayes": 0.00636,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01308,
+   "randomMin": 0.00468,
+   "randomMax": 0.01647
+  },
+  {
+   "trial": 59,
+   "bayes": 0.00636,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01308,
+   "randomMin": 0.00468,
+   "randomMax": 0.01647
+  },
+  {
+   "trial": 60,
+   "bayes": 0.00636,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01308,
+   "randomMin": 0.00468,
+   "randomMax": 0.01647
+  },
+  {
+   "trial": 61,
+   "bayes": 0.00599,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01037,
+   "randomMin": 0.00468,
+   "randomMax": 0.01647
+  },
+  {
+   "trial": 62,
+   "bayes": 0.00564,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01037,
+   "randomMin": 0.00468,
+   "randomMax": 0.01647
+  },
+  {
+   "trial": 63,
+   "bayes": 0.00564,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01037,
+   "randomMin": 0.00468,
+   "randomMax": 0.01647
+  },
+  {
+   "trial": 64,
+   "bayes": 0.00564,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01037,
+   "randomMin": 0.00468,
+   "randomMax": 0.01647
+  },
+  {
+   "trial": 65,
+   "bayes": 0.00541,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01037,
+   "randomMin": 0.00468,
+   "randomMax": 0.01647
+  },
+  {
+   "trial": 66,
+   "bayes": 0.00541,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.01037,
+   "randomMin": 0.00468,
+   "randomMax": 0.01647
+  },
+  {
+   "trial": 67,
+   "bayes": 0.00541,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.009,
+   "randomMin": 0.00468,
+   "randomMax": 0.01647
+  },
+  {
+   "trial": 68,
+   "bayes": 0.00498,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.009,
+   "randomMin": 0.00468,
+   "randomMax": 0.01647
+  },
+  {
+   "trial": 69,
+   "bayes": 0.00498,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.009,
+   "randomMin": 0.00468,
+   "randomMax": 0.01647
+  },
+  {
+   "trial": 70,
+   "bayes": 0.00498,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.009,
+   "randomMin": 0.00468,
+   "randomMax": 0.01647
+  },
+  {
+   "trial": 71,
+   "bayes": 0.00498,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.009,
+   "randomMin": 0.00468,
+   "randomMax": 0.01647
+  },
+  {
+   "trial": 72,
+   "bayes": 0.00498,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.009,
+   "randomMin": 0.00468,
+   "randomMax": 0.01412
+  },
+  {
+   "trial": 73,
+   "bayes": 0.00498,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.009,
+   "randomMin": 0.00468,
+   "randomMax": 0.01412
+  },
+  {
+   "trial": 74,
+   "bayes": 0.00498,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.009,
+   "randomMin": 0.00468,
+   "randomMax": 0.01412
+  },
+  {
+   "trial": 75,
+   "bayes": 0.00498,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.009,
+   "randomMin": 0.00468,
+   "randomMax": 0.01412
+  },
+  {
+   "trial": 76,
+   "bayes": 0.00498,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.009,
+   "randomMin": 0.00468,
+   "randomMax": 0.01412
+  },
+  {
+   "trial": 77,
+   "bayes": 0.00498,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.009,
+   "randomMin": 0.00468,
+   "randomMax": 0.01412
+  },
+  {
+   "trial": 78,
+   "bayes": 0.00498,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.009,
+   "randomMin": 0.00468,
+   "randomMax": 0.01412
+  },
+  {
+   "trial": 79,
+   "bayes": 0.00498,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.009,
+   "randomMin": 0.00468,
+   "randomMax": 0.01412
+  },
+  {
+   "trial": 80,
+   "bayes": 0.00498,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.009,
+   "randomMin": 0.00468,
+   "randomMax": 0.01412
+  },
+  {
+   "trial": 81,
+   "bayes": 0.00498,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.009,
+   "randomMin": 0.00468,
+   "randomMax": 0.01412
+  },
+  {
+   "trial": 82,
+   "bayes": 0.00498,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.009,
+   "randomMin": 0.00468,
+   "randomMax": 0.01412
+  },
+  {
+   "trial": 83,
+   "bayes": 0.00498,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.009,
+   "randomMin": 0.00468,
+   "randomMax": 0.01412
+  },
+  {
+   "trial": 84,
+   "bayes": 0.00498,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.009,
+   "randomMin": 0.00468,
+   "randomMax": 0.01412
+  },
+  {
+   "trial": 85,
+   "bayes": 0.00498,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.009,
+   "randomMin": 0.00468,
+   "randomMax": 0.01412
+  },
+  {
+   "trial": 86,
+   "bayes": 0.00498,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.009,
+   "randomMin": 0.00468,
+   "randomMax": 0.01412
+  },
+  {
+   "trial": 87,
+   "bayes": 0.00498,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.009,
+   "randomMin": 0.00468,
+   "randomMax": 0.01412
+  },
+  {
+   "trial": 88,
+   "bayes": 0.00498,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.009,
+   "randomMin": 0.00468,
+   "randomMax": 0.0133
+  },
+  {
+   "trial": 89,
+   "bayes": 0.00498,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.009,
+   "randomMin": 0.00468,
+   "randomMax": 0.0133
+  },
+  {
+   "trial": 90,
+   "bayes": 0.00498,
+   "random": 0.00711,
+   "bayesMin": 0.00448,
+   "bayesMax": 0.009,
+   "randomMin": 0.00468,
+   "randomMax": 0.0133
+  }
+ ],
+ "studyMedianValMse": [
+  {
+   "seed": 0,
+   "bayes": 0.01436,
+   "random": 0.15304
+  },
+  {
+   "seed": 1,
+   "bayes": 0.01651,
+   "random": 0.20342
+  },
+  {
+   "seed": 2,
+   "bayes": 0.01295,
+   "random": 0.19498
+  },
+  {
+   "seed": 3,
+   "bayes": 0.01916,
+   "random": 0.22643
+  },
+  {
+   "seed": 4,
+   "bayes": 0.01656,
+   "random": 0.16482
+  },
+  {
+   "seed": 5,
+   "bayes": 0.01131,
+   "random": 0.16158
+  },
+  {
+   "seed": 6,
+   "bayes": 0.02511,
+   "random": 0.15878
+  },
+  {
+   "seed": 7,
+   "bayes": 0.01818,
+   "random": 0.30586
+  },
+  {
+   "seed": 8,
+   "bayes": 0.02185,
+   "random": 0.22144
+  },
+  {
+   "seed": 9,
+   "bayes": 0.01401,
+   "random": 0.25662
+  }
+ ],
+ "fractionOfTrialsBelow": [
+  {
+   "threshold": 0.05,
+   "bayes": 0.732,
+   "random": 0.132
+  },
+  {
+   "threshold": 0.02,
+   "bayes": 0.531,
+   "random": 0.033
+  },
+  {
+   "threshold": 0.01,
+   "bayes": 0.28,
+   "random": 0.013
+  }
+ ],
+ "startupVsGuided": {
+  "trials1to10": {
+   "bayes": 0.1949,
+   "random": 0.2042
+  },
+  "trials11to90": {
+   "bayes": 0.0146,
+   "random": 0.2034
+  }
+ },
+ "bestOfStudyValidation": {
+  "perSeed": [
+   {
+    "seed": 0,
+    "bayes": 0.00504,
+    "random": 0.00483
+   },
+   {
+    "seed": 1,
+    "bayes": 0.00492,
+    "random": 0.00696
+   },
+   {
+    "seed": 2,
+    "bayes": 0.00456,
+    "random": 0.00468
+   },
+   {
+    "seed": 3,
+    "bayes": 0.00762,
+    "random": 0.01106
+   },
+   {
+    "seed": 4,
+    "bayes": 0.00448,
+    "random": 0.00474
+   },
+   {
+    "seed": 5,
+    "bayes": 0.00451,
+    "random": 0.0092
+   },
+   {
+    "seed": 6,
+    "bayes": 0.009,
+    "random": 0.0133
+   },
+   {
+    "seed": 7,
+    "bayes": 0.0067,
+    "random": 0.00716
+   },
+   {
+    "seed": 8,
+    "bayes": 0.00618,
+    "random": 0.00705
+   },
+   {
+    "seed": 9,
+    "bayes": 0.00467,
+    "random": 0.00767
+   }
+  ],
+  "medianBayes": 0.00498,
+  "medianRandom": 0.00711,
+  "seedsBayesBetter": 9,
+  "wilcoxonP": 0.0059
+ },
+ "bestConfigPatterns": {
+  "optuna": {
+   "activation": {
+    "relu": 0,
+    "tanh": 10,
+    "gelu": 0
+   },
+   "layers": {
+    "1": 0,
+    "2": 4,
+    "3": 6
+   },
+   "width": {
+    "8": 0,
+    "16": 0,
+    "24": 4,
+    "32": 6
+   },
+   "dropoutZero": 10,
+   "lrMin": 0.002059155533300666,
+   "lrMax": 0.006560154459145973,
+   "lrMedian": 0.003829859173183478
+  },
+  "random": {
+   "activation": {
+    "relu": 1,
+    "tanh": 9,
+    "gelu": 0
+   },
+   "layers": {
+    "1": 0,
+    "2": 2,
+    "3": 8
+   },
+   "width": {
+    "8": 0,
+    "16": 0,
+    "24": 3,
+    "32": 7
+   },
+   "dropoutZero": 10,
+   "lrMin": 0.0016881340876442124,
+   "lrMax": 0.005011411494450406,
+   "lrMedian": 0.003021446352146102
+  }
+ },
+ "retrain": {
+  "description": "Best config of each of the 20 stored studies retrained with 3 init seeds (60 networks), same data/split, 60 epochs",
+  "storedBestValMseMedian": {
+   "bayes": 0.00498,
+   "random": 0.00711
+  },
+  "retrainedValMseMedian": {
+   "bayes": 0.00768,
+   "random": 0.00894
+  },
+  "initSeedMaxOverMinValMse": {
+   "bayesMedian": 1.35,
+   "bayesMax": 3.12,
+   "randomMedian": 1.59,
+   "randomMax": 2.11
+  }
+ },
+ "testSet": {
+  "validationRetrained": {
+   "n": 2000,
+   "bayes": {
+    "mse": 0.00768,
+    "r2": 0.9913,
+    "meanRootError": 0.0849,
+    "elementAccuracyPct": 88.9,
+    "equationAccuracyPct": 73.2
+   },
+   "random": {
+    "mse": 0.00894,
+    "r2": 0.9913,
+    "meanRootError": 0.0826,
+    "elementAccuracyPct": 88.9,
+    "equationAccuracyPct": 74.4
+   }
+  },
+  "stratifiedTest": {
+   "n": 9999,
+   "bayes": {
+    "mse": 0.00768,
+    "r2": 0.9917,
+    "meanRootError": 0.0821,
+    "elementAccuracyPct": 88.7,
+    "equationAccuracyPct": 72.1
+   },
+   "random": {
+    "mse": 0.00777,
+    "r2": 0.9912,
+    "meanRootError": 0.0823,
+    "elementAccuracyPct": 88.7,
+    "equationAccuracyPct": 72.5
+   }
+  },
+  "uniformTest": {
+   "n": 10000,
+   "bayes": {
+    "mse": 0.01191,
+    "r2": 0.993,
+    "meanRootError": 0.0952,
+    "elementAccuracyPct": 85.5,
+    "equationAccuracyPct": 61.6
+   },
+   "random": {
+    "mse": 0.01246,
+    "r2": 0.9923,
+    "meanRootError": 0.0989,
+    "elementAccuracyPct": 84.4,
+    "equationAccuracyPct": 61.6
+   }
+  }
+ },
+ "testPairedBayesVsRandom": {
+  "stratified": {
+   "seedsBayesBetter": 6,
+   "wilcoxonP": 0.625
+  },
+  "uniform": {
+   "seedsBayesBetter": 6,
+   "wilcoxonP": 0.492
+  }
+ },
+ "perRootType": [
+  {
+   "type": "two real",
+   "n": 3333,
+   "mse": 0.01325,
+   "mae": 0.062,
+   "meanRootError": 0.1058,
+   "equationAccuracyPct": 52.1
+  },
+  {
+   "type": "repeated",
+   "n": 3333,
+   "mse": 0.00353,
+   "mae": 0.0414,
+   "meanRootError": 0.0647,
+   "equationAccuracyPct": 88.8
+  },
+  {
+   "type": "complex",
+   "n": 3333,
+   "mse": 0.00521,
+   "mae": 0.0491,
+   "meanRootError": 0.0783,
+   "equationAccuracyPct": 77.9
+  }
+ ],
+ "perRootTypeNote": "Bayesian-best configs, stratified test set (seed 20000), median over 10 seeds x 3 inits. meanRootError = mean |predicted root - true root| in the complex plane. equationAccuracy = all 4 outputs within 0.1.",
+ "errorVsAbsDiscriminant": [
+  {
+   "absDiscLo": 0,
+   "absDiscHi": 0.5,
+   "n": 38,
+   "meanRootError": 0.1329
+  },
+  {
+   "absDiscLo": 0.5,
+   "absDiscHi": 2,
+   "n": 94,
+   "meanRootError": 0.1847
+  },
+  {
+   "absDiscLo": 2,
+   "absDiscHi": 8,
+   "n": 410,
+   "meanRootError": 0.2064
+  },
+  {
+   "absDiscLo": 8,
+   "absDiscHi": 32,
+   "n": 1571,
+   "meanRootError": 0.1264
+  },
+  {
+   "absDiscLo": 32,
+   "absDiscHi": 128,
+   "n": 4453,
+   "meanRootError": 0.0951
+  },
+  {
+   "absDiscLo": 128,
+   "absDiscHi": null,
+   "n": 3434,
+   "meanRootError": 0.0694
+  }
+ ],
+ "errorVsAbsDiscriminantNote": "Uniform test set (seed 30000), Bayesian-best configs, median over 30 networks.",
+ "outOfRange": [
+  {
+   "set": "in range (stratified test)",
+   "mse": 0.00768,
+   "equationAccuracyPct": 72.1
+  },
+  {
+   "set": "0.25 <= |a| < 0.5",
+   "mse": 9.261,
+   "equationAccuracyPct": 0.5
+  },
+  {
+   "set": "b or c in 10..20 (abs)",
+   "mse": 0.578,
+   "equationAccuracyPct": 19.1
+  }
+ ],
+ "analyticBaseline": {
+  "formulaFloat64Mse": 5.741352479336813e-09,
+  "formulaMaxAbsDiffFromTargets": 0.00106,
+  "formulaMsPer10k": 0.09,
+  "networkMsPer10k": 3.11,
+  "networkUsSingleEquation": 22.4,
+  "networkTestMseMedian": 0.00672,
+  "note": "Single CPU thread, torch 2.8.0, Apple M1 (macOS); timings are indicative only. Networks = 10 Bayesian-best configs, init 0."
+ },
+ "bestNetworks": [
+  {
+   "seed": 0,
+   "arch": "2x32 tanh",
+   "params": 1316,
+   "sizeKB": 5.14,
+   "testMse": 0.00674
+  },
+  {
+   "seed": 1,
+   "arch": "3x32 tanh",
+   "params": 2372,
+   "sizeKB": 9.27,
+   "testMse": 0.01572
+  },
+  {
+   "seed": 2,
+   "arch": "3x24 tanh",
+   "params": 1396,
+   "sizeKB": 5.45,
+   "testMse": 0.0067
+  },
+  {
+   "seed": 3,
+   "arch": "3x24 tanh",
+   "params": 1396,
+   "sizeKB": 5.45,
+   "testMse": 0.00569
+  },
+  {
+   "seed": 4,
+   "arch": "2x32 tanh",
+   "params": 1316,
+   "sizeKB": 5.14,
+   "testMse": 0.0061
+  },
+  {
+   "seed": 5,
+   "arch": "3x32 tanh",
+   "params": 2372,
+   "sizeKB": 9.27,
+   "testMse": 0.00407
+  },
+  {
+   "seed": 6,
+   "arch": "2x24 tanh",
+   "params": 796,
+   "sizeKB": 3.11,
+   "testMse": 0.00926
+  },
+  {
+   "seed": 7,
+   "arch": "3x24 tanh",
+   "params": 1396,
+   "sizeKB": 5.45,
+   "testMse": 0.01068
+  },
+  {
+   "seed": 8,
+   "arch": "2x32 tanh",
+   "params": 1316,
+   "sizeKB": 5.14,
+   "testMse": 0.00683
+  },
+  {
+   "seed": 9,
+   "arch": "3x32 tanh",
+   "params": 2372,
+   "sizeKB": 9.27,
+   "testMse": 0.00587
+  }
+ ]
+}

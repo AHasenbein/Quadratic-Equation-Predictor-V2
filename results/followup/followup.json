@@ -1,0 +1,210 @@
+{
+ "_source": "Follow-up analysis, Dec 2026: 60 networks retrained from the 20 best configs (3 init seeds each), scored on freshly generated data.",
+ "fractionBelow": [
+  {
+   "threshold": 0.05,
+   "bayes": 0.732,
+   "random": 0.132
+  },
+  {
+   "threshold": 0.02,
+   "bayes": 0.531,
+   "random": 0.033
+  },
+  {
+   "threshold": 0.01,
+   "bayes": 0.28,
+   "random": 0.013
+  }
+ ],
+ "startup": {
+  "trials1to10": {
+   "bayes": 0.1949,
+   "random": 0.2042
+  },
+  "trials11to90": {
+   "bayes": 0.0146,
+   "random": 0.2034
+  }
+ },
+ "bestVal": {
+  "medianBayes": 0.00498,
+  "medianRandom": 0.00711,
+  "seedsBayesBetter": 9,
+  "wilcoxonP": 0.0059
+ },
+ "retrain": {
+  "description": "Best config of each of the 20 stored studies retrained with 3 init seeds (60 networks), same data/split, 60 epochs",
+  "storedBestValMseMedian": {
+   "bayes": 0.00498,
+   "random": 0.00711
+  },
+  "retrainedValMseMedian": {
+   "bayes": 0.00768,
+   "random": 0.00894
+  },
+  "initSeedMaxOverMinValMse": {
+   "bayesMedian": 1.35,
+   "bayesMax": 3.12,
+   "randomMedian": 1.59,
+   "randomMax": 2.11
+  }
+ },
+ "test": {
+  "validationRetrained": {
+   "n": 2000,
+   "bayes": {
+    "mse": 0.00768,
+    "r2": 0.9913,
+    "meanRootError": 0.0849,
+    "elementAccuracyPct": 88.9,
+    "equationAccuracyPct": 73.2
+   },
+   "random": {
+    "mse": 0.00894,
+    "r2": 0.9913,
+    "meanRootError": 0.0826,
+    "elementAccuracyPct": 88.9,
+    "equationAccuracyPct": 74.4
+   }
+  },
+  "stratifiedTest": {
+   "n": 9999,
+   "bayes": {
+    "mse": 0.00768,
+    "r2": 0.9917,
+    "meanRootError": 0.0821,
+    "elementAccuracyPct": 88.7,
+    "equationAccuracyPct": 72.1
+   },
+   "random": {
+    "mse": 0.00777,
+    "r2": 0.9912,
+    "meanRootError": 0.0823,
+    "elementAccuracyPct": 88.7,
+    "equationAccuracyPct": 72.5
+   }
+  },
+  "uniformTest": {
+   "n": 10000,
+   "bayes": {
+    "mse": 0.01191,
+    "r2": 0.993,
+    "meanRootError": 0.0952,
+    "elementAccuracyPct": 85.5,
+    "equationAccuracyPct": 61.6
+   },
+   "random": {
+    "mse": 0.01246,
+    "r2": 0.9923,
+    "meanRootError": 0.0989,
+    "elementAccuracyPct": 84.4,
+    "equationAccuracyPct": 61.6
+   }
+  }
+ },
+ "testPaired": {
+  "stratified": {
+   "seedsBayesBetter": 6,
+   "wilcoxonP": 0.625
+  },
+  "uniform": {
+   "seedsBayesBetter": 6,
+   "wilcoxonP": 0.492
+  }
+ },
+ "rootType": [
+  {
+   "type": "two real",
+   "n": 3333,
+   "mse": 0.01325,
+   "mae": 0.062,
+   "meanRootError": 0.1058,
+   "equationAccuracyPct": 52.1
+  },
+  {
+   "type": "repeated",
+   "n": 3333,
+   "mse": 0.00353,
+   "mae": 0.0414,
+   "meanRootError": 0.0647,
+   "equationAccuracyPct": 88.8
+  },
+  {
+   "type": "complex",
+   "n": 3333,
+   "mse": 0.00521,
+   "mae": 0.0491,
+   "meanRootError": 0.0783,
+   "equationAccuracyPct": 77.9
+  }
+ ],
+ "outOfRange": [
+  {
+   "set": "in range (stratified test)",
+   "mse": 0.00768,
+   "equationAccuracyPct": 72.1
+  },
+  {
+   "set": "0.25 <= |a| < 0.5",
+   "mse": 9.261,
+   "equationAccuracyPct": 0.5
+  },
+  {
+   "set": "b or c in 10..20 (abs)",
+   "mse": 0.578,
+   "equationAccuracyPct": 19.1
+  }
+ ],
+ "formula": {
+  "mse": 5.741352479336813e-09,
+  "msPer10k": 0.09,
+  "netMsPer10k": 3.11
+ },
+ "bestConfigs": {
+  "optuna": {
+   "activation": {
+    "relu": 0,
+    "tanh": 10,
+    "gelu": 0
+   },
+   "layers": {
+    "1": 0,
+    "2": 4,
+    "3": 6
+   },
+   "width": {
+    "8": 0,
+    "16": 0,
+    "24": 4,
+    "32": 6
+   },
+   "dropoutZero": 10,
+   "lrMin": 0.002059155533300666,
+   "lrMax": 0.006560154459145973,
+   "lrMedian": 0.003829859173183478
+  },
+  "random": {
+   "activation": {
+    "relu": 1,
+    "tanh": 9,
+    "gelu": 0
+   },
+   "layers": {
+    "1": 0,
+    "2": 2,
+    "3": 8
+   },
+   "width": {
+    "8": 0,
+    "16": 0,
+    "24": 3,
+    "32": 7
+   },
+   "dropoutZero": 10,
+   "lrMin": 0.0016881340876442124,
+   "lrMax": 0.005011411494450406,
+   "lrMedian": 0.003021446352146102
+  }
+ }
+}

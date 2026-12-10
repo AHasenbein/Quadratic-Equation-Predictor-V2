@@ -1,0 +1,73 @@
+{
+ "search_seed9_optuna": {
+  "median_val_mse": [
+   0.014009702019393444,
+   0.014009702019393444
+  ],
+  "best_val_mse": [
+   0.004665449727326631,
+   0.004665449727326631
+  ],
+  "median_r2": [
+   0.9844925999641418,
+   0.9844925999641418
+  ],
+  "best_r2": [
+   0.9938545227050781,
+   0.9938545227050781
+  ],
+  "best_params": [
+   {
+    "hidden_layers_count": 3,
+    "hidden_layer_size": 32,
+    "activation": "tanh",
+    "learning_rate": 0.002059155533300666,
+    "dropout": 0.0
+   },
+   {
+    "hidden_layers_count": 3,
+    "hidden_layer_size": 32,
+    "activation": "tanh",
+    "learning_rate": 0.002059155533300666,
+    "dropout": 0.0
+   }
+  ]
+ },
+ "search_all_val_mse_max_abs_diff": 0.0,
+ "ablation_seed0": [
+  {
+   "new": {
+    "seed": 0,
+    "min_abs_a": 0.5,
+    "r2": 0.9617395401000977,
+    "val_mse": 0.03389132022857667,
+    "max_abs_target": 19.24138069152832
+   },
+   "stored": {
+    "seed": 0,
+    "min_abs_a": 0.5,
+    "r2": 0.9617395401000977,
+    "val_mse": 0.03389132022857667,
+    "max_abs_target": 19.24138069152832
+   }
+  },
+  {
+   "new": {
+    "seed": 0,
+    "min_abs_a": 0.01,
+    "r2": 0.5671655535697937,
+    "val_mse": 7.194358348846436,
+    "max_abs_target": 695.0790405273438
+   },
+   "stored": {
+    "seed": 0,
+    "min_abs_a": 0.01,
+    "r2": 0.5671655535697937,
+    "val_mse": 7.194358348846436,
+    "max_abs_target": 695.0790405273438
+   }
+  }
+ ],
+ "seconds": 303.34908866882324,
+ "note": "tuples are (rerun, stored)"
+}
