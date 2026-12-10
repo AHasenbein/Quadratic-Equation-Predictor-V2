@@ -1,7 +1,8 @@
 """
-Pre-registered experiment that tests the project's headline claims.
+Experiment that tests the project's headline claims.
 
-Design (fixed before running; do not tune seeds or settings to hit a target):
+Design (written down before running, not publicly pre-registered; do not tune seeds or
+settings to hit a target):
 
 A. Bayesian (Optuna TPE) vs random search
    - 10 seeds x 2 methods x 90 trials = 1,800 networks, 60 epochs each.

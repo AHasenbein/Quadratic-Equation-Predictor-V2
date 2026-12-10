@@ -1,5 +1,7 @@
 """Run the whole December 2026 follow-up in order. Outputs land in results/followup/.
 
+The follow-up was designed after the main study's results were known, so treat it as post-hoc.
+
     python experiments/followup/run.py            # analyses A, B, C and the summary files
     python experiments/followup/run.py --repro    # also re-run one stored study to check reproducibility
 """

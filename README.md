@@ -21,8 +21,9 @@ pip install -r requirements.txt
 # Writes results/verify_claims.json. About 30 minutes on an 8-core M1.
 python experiments/verify_claims.py
 
-# Follow-up (Dec 2026): best-so-far curves, retraining the 20 best configurations on
-# fresh test data, out-of-range tests, and the analytic-formula baseline.
+# Follow-up (Dec 2026, designed after seeing the main results): best-so-far curves,
+# retraining the 20 best configurations on fresh test data, out-of-range tests, and
+# the analytic-formula baseline.
 # Reads results/verify_claims.json, writes results/followup/.
 python experiments/followup/run.py
 python experiments/followup/run.py --repro   # also re-runs one stored study to check it matches exactly
@@ -30,7 +31,7 @@ python experiments/followup/run.py --repro   # also re-runs one stored study to 
 
 The stored results were produced on CPU with Python 3.9, torch 2.8.0, optuna 4.6.0, numpy 2.0.2, scikit-learn 1.6.1 and scipy 1.13.1. Every search, dataset and initialization is seeded, and with those versions a re-run reproduces the stored validation losses exactly. Other versions or hardware may differ slightly. Timing numbers (inference speed) will differ by machine.
 
-`experiments/verify_claims.py` fixes the design in its docstring: seeds, trial counts, the statistic (each search's median validation MSE over its 90 trials) and the test (two-sided Wilcoxon signed-rank over the 10 paired seeds).
+`experiments/verify_claims.py` writes the design down in its docstring before running (it was not publicly pre-registered): seeds, trial counts, the statistic (each search's median validation MSE over its 90 trials) and the test (two-sided Wilcoxon signed-rank over the 10 paired seeds).
 
 ## Dashboard
 
@@ -57,7 +58,11 @@ main.py, pages/                 PyQt6 dashboard
 
 ## Earlier run
 
-The original spring 2025 run reported a 46.5% reduction (also p = 0.002). Before the November 2026 re-run I fixed two bugs: repeated-root equations were labeled as having one root even though noise had been added to *c*, and every seed's Bayesian search used the same sampler seed. I did not re-run with one fix at a time, so I can't say how much of the difference each one explains.
+The original spring 2025 run reported a 46.5% reduction (also p = 0.002). The code from those spring runs was never committed to GitHub, so that number can't be reproduced, and every other number in this README comes from the November 2026 re-run and its December follow-up. The earliest saved versions are this repo's December 2025 commits and an earlier, random-search-only version of the dashboard in a separate repo (BehrendHonorsProject). Before the re-run I fixed two bugs in the December 2025 code: repeated-root equations were labeled as having one root even though noise had been added to *c*, and every seed's Bayesian search used the same sampler seed. If the spring code had the same bugs, they could explain much of the difference, but I can't confirm that.
+
+## How this was built
+
+The research question, the original study and the conclusions are mine, and I directed the re-run and follow-up. I used AI coding assistants along the way. For the November 2026 re-run and the December 2026 follow-up, Claude Code (Anthropic) wrote much of the code, including the bug fixes, `experiments/verify_claims.py` and `experiments/followup/`, and helped write this README and the write-up. The results files are the direct output of that code, and everything above can be re-run from this repo.
 
 ## License
 
