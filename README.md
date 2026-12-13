@@ -2,7 +2,16 @@
 
 Code and results for my Penn State honors research (spring 2025, re-run November 2026). Small PyTorch networks learn to predict the roots of a quadratic from its coefficients (*a*, *b*, *c*), and the study compares Bayesian search (Optuna's TPE sampler) against random search for tuning them.
 
+The original study was my honors option at Penn State Behrend, supervised by Dr. Ziyun Huang in spring 2025. The re-run (November 2026) and follow-up analysis (December 2026) are independent work done after that course ended.
+
 Write-up: [research.alexhasenbein.com](https://research.alexhasenbein.com)
+
+## Design
+
+- **Task:** map coefficients (*a*, *b*, *c*) to the two roots (real and imaginary parts), with training data balanced across two real, repeated and complex roots.
+- **Comparison:** Optuna TPE vs. random search over the same small search space (layers, width, activation, dropout, learning rate), 90 trials each, on 10 paired seeds.
+- **Statistic:** each search's median validation MSE over its 90 trials, compared across seeds with a two-sided Wilcoxon signed-rank test. The design is written into `experiments/verify_claims.py` before it runs.
+- **Follow-up:** best-so-far curves, retraining the best configuration from each of the 20 searches from 3 new initializations, scoring on 9,999 fresh stratified and 10,000 uniform equations, out-of-range tests, and the closed-form baseline.
 
 ## Results
 
@@ -11,6 +20,14 @@ Write-up: [research.alexhasenbein.com](https://research.alexhasenbein.com)
 - **Data:** requiring |*a*| ≥ 0.5 (roots scale as 1/*a*) took a fixed 2×32 ReLU network from R² 0.48 to 0.95 without changing the model.
 
 So in this setting Bayesian search wasted far fewer trials, but it did not find a more accurate final model. See the write-up for the full analysis and its limitations.
+
+## Limitations
+
+- The task is synthetic and has an exact solution. The quadratic formula reaches MSE around 6e-9 and is about 35 times faster than a trained network, so the value of the setup is a controlled testbed for comparing search methods where the true answer is known.
+- The networks do not extrapolate. With 0.25 ≤ |*a*| < 0.5 test MSE rises to 9.26 (0.5% of equations with every root component within 0.1 of the true value), and with |*b*| or |*c*| in 10 to 20 it rises to 0.58.
+- The search space is small (up to 3 layers of width 32), so results may not carry over to larger models or spaces.
+- The follow-up was designed after seeing the main results, and neither part was publicly pre-registered.
+- Ten paired seeds gives limited power for detecting small differences between the best networks.
 
 ## Reproducing
 
